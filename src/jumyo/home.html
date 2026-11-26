@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__JUMYO_SCRIPT_HASH__'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jūmyō</title>
+<style>
+:root {
+  --bg: #F4F5F1; --surface: #FFFFFF; --border: #E3E6DF; --text: #16191A; --muted: #5E665F;
+  --accent: #0F7A3A; --accent-strong: #00A607; --accent-soft: #E3F2E5; --track: #E9ECE6;
+  --watch: #A15C00; --watch-soft: #FCEFD9;
+  --radius: 16px; --shadow: 0 1px 2px rgba(20, 30, 20, .05), 0 4px 16px rgba(20, 30, 20, .05);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101311; --surface: #181C19; --border: #2A302B; --text: #ECEFEA; --muted: #A2AAA3;
+    --accent: #5BD486; --accent-strong: #3FCF6E; --accent-soft: #1B2E22; --track: #262B27;
+    --watch: #F0B25A; --watch-soft: #33281A; --shadow: none; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 48px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+.brand { font-weight: 650; font-size: 1.05rem; letter-spacing: .01em; }
+.brand span { color: var(--accent-strong); }
+.updated { color: var(--muted); font-size: .85rem; }
+h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.15; margin: 0 0 12px; font-weight: 680; letter-spacing: -.015em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .88rem; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+.kpi .label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.kpi .value { font-size: 2.1rem; font-weight: 680; line-height: 1.1; margin: 8px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.kpi .value small { font-size: .95rem; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+.kpi .note { font-size: .88rem; color: var(--muted); }
+.kpi.good .note { color: var(--accent); font-weight: 600; }
+.kpi.watch .note { color: var(--watch); font-weight: 600; }
+.kpi.empty { border-style: dashed; box-shadow: none; background: transparent; }
+.kpi.empty .value { color: var(--muted); font-size: 1.5rem; }
+.cta { background: var(--accent-soft); border: 1px solid transparent; border-radius: calc(var(--radius) + 4px); padding: 22px 22px 24px; margin: 26px 0; }
+.cta h2 { margin: 0 0 2px; font-size: 1.25rem; }
+.cta p.hint { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+.prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.prompt { display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; transition: border-color .15s, transform .15s; }
+.prompt:hover { border-color: var(--accent-strong); transform: translateY(-1px); }
+.prompt:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+.prompt .t { font-weight: 650; }
+.prompt .q { color: var(--muted); font-size: .9rem; flex: 1; }
+.prompt .copy { align-self: flex-start; font-size: .8rem; font-weight: 650; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
+.prompt.done .copy { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.devices { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 20px; margin: 0 0 18px;
+  border: 1px solid var(--accent-strong); }
+.devices h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.devices p { margin: 0; color: var(--muted); font-size: .92rem; }
+.devices .sources { margin-top: 8px; font-size: .82rem; }
+.devices button { font: inherit; font-weight: 650; cursor: pointer; color: var(--surface); background: var(--accent); border: 0;
+  border-radius: 999px; padding: 10px 18px; white-space: nowrap; }
+.devices button:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+.devices-line { color: var(--muted); font-size: .88rem; margin: -6px 0 18px; }
+@media (max-width: 620px) { .devices { grid-template-columns: 1fr; } .devices button { justify-self: start; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+h2.sec { font-size: 1.05rem; margin: 0 0 14px; }
+.area { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 9px 0; border-top: 1px solid var(--border); }
+.area:first-of-type { border-top: 0; padding-top: 0; }
+.area .name { font-weight: 560; }
+.area .count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.meter { grid-column: 1 / -1; height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent-strong); border-radius: 99px; }
+.idle-title { margin-top: 16px; }
+.idle { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.idle span { border: 1px dashed var(--border); border-radius: 8px; padding: 2px 8px; font-size: .82rem; color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0; border-top: 1px solid var(--border); }
+.row:first-of-type { border-top: 0; padding-top: 0; }
+.row .v { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.row .sub { color: var(--muted); font-size: .82rem; }
+.row .sub.r { text-align: right; }
+.empty-text { color: var(--muted); margin: 0; }
+.people { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.people span { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 3px 9px; font-size: .86rem; }
+.people.special span { background: var(--accent-soft); border-color: transparent; }
+.minor { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+footer { color: var(--muted); font-size: .82rem; margin-top: 28px; }
+@media (max-width: 520px) { .wrap { padding: 20px 16px 40px; } .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .prompt { transition: none; } .prompt:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script type="application/json" id="jumyo-payload">__JUMYO_PAYLOAD__</script>
+<script>
+(() => {
+  "use strict";
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  };
+  const arr = (v) => Array.isArray(v) ? v : [];
+  let p;
+  try { p = JSON.parse(document.getElementById("jumyo-payload").textContent); } catch (e) { p = {}; }
+  const t = p.text || {};
+  document.documentElement.lang = p.lang || "en";
+  document.title = "jūmyō · " + (p.title || "");
+  const app = document.getElementById("app");
+
+  const top = app.appendChild(el("div", "top"));
+  const brand = top.appendChild(el("div", "brand"));
+  brand.append("j", el("span", null, "ū"), "my", el("span", null, "ō"));
+  top.appendChild(el("div", "updated", p.updated));
+
+  app.appendChild(el("h1", null, p.greeting));
+  const chips = app.appendChild(el("div", "chips"));
+  for (const c of arr(p.profile)) chips.appendChild(el("span", "chip", c));
+
+  const kpis = app.appendChild(el("div", "kpis"));
+  for (const k of arr(p.kpis)) {
+    const card = kpis.appendChild(el("div", "card kpi" + (k.empty ? " empty" : "") + (k.tone ? " " + k.tone : "")));
+    card.appendChild(el("div", "label", k.label));
+    const v = card.appendChild(el("div", "value", k.value));
+    if (k.unit) v.appendChild(el("small", null, k.unit));
+    if (k.note) card.appendChild(el("div", "note", k.note));
+  }
+
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const area = document.body.appendChild(el("textarea"));
+      area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      area.remove();
+      return ok;
+    }
+  };
+  const dev = p.devices || {};
+  if (dev.prompt) {
+    const box = app.appendChild(el("section", "card devices"));
+    const txt = box.appendChild(el("div"));
+    txt.appendChild(el("h2", null, t.devices_title));
+    txt.appendChild(el("p", null, t.devices_text));
+    txt.appendChild(el("p", "sources", t.devices_sources));
+    const btn = box.appendChild(el("button", null, t.copy));
+    btn.type = "button"; btn.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", async () => {
+      if (await copy(dev.prompt)) { btn.textContent = t.copied; setTimeout(() => { btn.textContent = t.copy; }, 1800); }
+    });
+  } else if (dev.last) app.appendChild(el("p", "devices-line", dev.last));
+
+  if (arr(p.prompts).length) {
+    const cta = app.appendChild(el("section", "cta"));
+    cta.appendChild(el("h2", null, t.cta));
+    cta.appendChild(el("p", "hint", t.cta_hint));
+    const list = cta.appendChild(el("div", "prompts"));
+    for (const q of arr(p.prompts)) {
+      if (dev.prompt && q.prompt === dev.prompt) continue;  // already the devices card above
+      const b = list.appendChild(el("button", "prompt"));
+      b.type = "button";
+      b.appendChild(el("span", "t", q.title));
+      b.appendChild(el("span", "q", "« " + q.prompt + " »"));
+      const label = b.appendChild(el("span", "copy", t.copy));
+      label.setAttribute("aria-live", "polite");
+      b.addEventListener("click", async () => {
+        if (await copy(q.prompt)) {
+          b.classList.add("done"); label.textContent = t.copied;
+          setTimeout(() => { b.classList.remove("done"); label.textContent = t.copy; }, 1800);
+        }
+      });
+    }
+  }
+
+  const grid = app.appendChild(el("div", "grid"));
+  const card = (title) => { const c = grid.appendChild(el("section", "card")); c.appendChild(el("h2", "sec", title)); return c; };
+
+  const areas = card(t.areas_title);
+  if (!arr(p.areas).length) areas.appendChild(el("p", "empty-text", t.latest_none));
+  for (const a of arr(p.areas)) {
+    const row = areas.appendChild(el("div", "area"));
+    row.appendChild(el("span", "name", a.title));
+    row.appendChild(el("span", "count", a.present + " / " + a.total + " · " + a.status));
+    const m = row.appendChild(el("div", "meter"));
+    m.setAttribute("role", "progressbar");
+    m.setAttribute("aria-valuemin", "0"); m.setAttribute("aria-valuemax", String(a.total)); m.setAttribute("aria-valuenow", String(a.present));
+    m.appendChild(el("i")).style.width = (a.total ? Math.round(100 * a.present / a.total) : 0) + "%";
+  }
+
+  if (arr(p.idle_areas).length) {
+    areas.appendChild(el("div", "minor idle-title", t.not_started_list));
+    const idle = areas.appendChild(el("div", "idle"));
+    for (const n of arr(p.idle_areas)) idle.appendChild(el("span", null, n));
+  }
+
+  const latest = card(t.latest);
+  if (!arr(p.latest).length) latest.appendChild(el("p", "empty-text", t.latest_none));
+  for (const r of arr(p.latest)) {
+    const row = latest.appendChild(el("div", "row"));
+    row.appendChild(el("span", null, r.label));
+    row.appendChild(el("span", "v", r.value + (r.unit ? " " + r.unit : "")));
+    row.appendChild(el("span", "sub", r.area));
+    row.appendChild(el("span", "sub r", r.date));
+  }
+
+  const next = card(t.next);
+  if (!arr(p.next).length) next.appendChild(el("p", "empty-text", t.next_none));
+  for (const n of arr(p.next)) {
+    const row = next.appendChild(el("div", "row"));
+    row.appendChild(el("span", null, n.label));
+    row.appendChild(el("span", "sub r", n.area));
+  }
+
+  const team = card(t.team);
+  const tm = p.team || {};
+  team.appendChild(el("div", "minor", t.specialists));
+  const sp = team.appendChild(el("div", "people special"));
+  if (!arr(tm.specialists).length) sp.appendChild(el("span", null, t.no_specialists));
+  for (const n of arr(tm.specialists)) sp.appendChild(el("span", null, n));
+  team.appendChild(el("div", "minor", t.core));
+  const core = team.appendChild(el("div", "people"));
+  for (const n of arr(tm.core)) core.appendChild(el("span", null, n));
+
+  app.appendChild(el("footer", null, t.notice));
+})();
+</script>
+</body>
+</html>

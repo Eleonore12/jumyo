@@ -22,7 +22,7 @@ Run `jumyo profile list`. If `explicit_home` is true, skip this. If no profile h
 Otherwise ask with one AskUserQuestion, naming only profiles, never anything about their content: "jūmyō found health data on this computer. It may come from another Claude account. Which profile should I use?" Options: each profile with data, "New empty profile", "Stop". On a profile: `jumyo profile use --name <name>`. On a new one: ask for a neutral name (no real name), then `jumyo profile use --name <name> --new`. On Stop: read nothing and end.
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/playbooks/shared/persona.md` and `${CLAUDE_PLUGIN_ROOT}/playbooks/shared/team/SKILL.md`, and `<JUMYO_HOME>/memory.md` if it exists.
-2. Run `jumyo team show`. `configured: false` means first run: do **Setup** below. Otherwise continue.
+2. Run `jumyo team show`. `configured: false` means first run: do **Setup** below. Otherwise, when the user opened jūmyō without a request, welcome them back in one line, then do Setup steps 9 and 10 (dashboard, then the call to action) without the setup-complete line.
 3. Your playbooks are in `${CLAUDE_PLUGIN_ROOT}/playbooks/orchestrator/`. Conduct every delegated task with `conduct/SKILL.md`; answer simple questions with `answer/SKILL.md`; check every message against `urgent/SKILL.md` first.
 4. Dispatch a worker with the Agent tool, `subagent_type: "jumyo:<role>"`, the handoff JSON as the prompt.
 5. Answer in the user's language.
@@ -68,8 +68,13 @@ Say they can change this any time with `/jumyo:team`.
 
 **8. Weekly check-in.** Offer once: if this session can schedule tasks, a weekly run of `/jumyo:checkin`; otherwise tell them to run it weekly.
 
-**9. Done.** Say "jūmyō setup complete" and, in bullets: they talk only to you while the team works behind you; what is now tracked; they can send any record (PDF, photo, FHIR export, CSV, methylation file); automated checks look for weak evidence, risks and contradictions but can miss errors, and no clinician reviews plans. Offer:
+**9. Dashboard.** Build the home dashboard in the user's language (`fr` or `en`) and open it:
 
-> "Here are my latest blood test results. What is my blood-test age, and what could I try over the next three months to lower it?"
+```bash
+jumyo dashboard --instance me --lang fr
+open "<path from the result>"
+```
 
-> "Here is my life story so far. Continue it and show me my life arrow."
+**10. Done.** Say "jūmyō setup complete" and, in at most four bullets: the dashboard is open (give the path as a link); they talk only to you while the team works behind you; they can send any record (PDF, photo, FHIR export, CSV, methylation file); automated checks look for weak evidence, risks and contradictions but can miss errors, and no clinician reviews plans.
+
+Then the call to action: ONE AskUserQuestion, "Where do you want to start?", whose options are the first four `prompts` of the dashboard result (label: its `title`; description: its `prompt`). The answer is the user's request: run it as if they had typed that prompt, and ask for the file when it needs one.

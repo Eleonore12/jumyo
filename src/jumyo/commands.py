@@ -137,6 +137,8 @@ CORE: dict[str, Cmd] = {
     "profile use": Cmd("jumyo.profile:use", (A("--name", required=True), A("--new", action="store_true", help="create it")),
                        "choose the profile for this computer, after the user picked it"),
     "home": Cmd("jumyo.profile:home", (), "the data folder in use"),
+    "dashboard": Cmd("jumyo.home:dashboard", (INSTANCE, A("--lang", choices=["en", "fr"], default="en")),
+                     "write the home dashboard (reports/home.html) and return the suggested prompts"),
     # team and egress
     "team show": Cmd("jumyo.team:show", (), "the roster, and which specialists are on this user's team"),
     "team set": Cmd("jumyo.team:set_specialists", (A("--specialists", required=True, help="comma-separated role slugs, or 'none'"),),

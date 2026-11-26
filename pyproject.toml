@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumyo"
-version = "0.2.1"
+version = "0.3.0"
 description = "A personal longevity team of Claude agents with a deterministic health-record toolbelt"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -22,7 +22,7 @@ jumyo = "jumyo.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-jumyo = ["report.html", "map/data/*.csv", "map/data/*.json"]
+jumyo = ["report.html", "home.html", "map/data/*.csv", "map/data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

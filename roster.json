@@ -28,7 +28,8 @@
         "team set",
         "home",
         "profile list",
-        "profile use"
+        "profile use",
+        "dashboard"
       ],
       "tools": ""
     },
@@ -196,7 +197,8 @@
         "report",
         "calc range",
         "handoff check",
-        "home"
+        "home",
+        "dashboard"
       ],
       "tools": "Bash, Read, Write"
     },

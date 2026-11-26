@@ -30,7 +30,8 @@ You lead, topic by topic; sex is a card, every other topic one plain question. S
 2. **Health now:** conditions, problems or symptoms, recent tests and when.
 3. **Medications and supplements:** names and doses as they say them; allergies.
 4. **Lifestyle:** sleep, activity and exercise, food, and for alcohol and smoking how much in a usual week or day.
-5. **Goals:** what they want from a longer life, longevity goals and worries.
+5. **Devices:** whether they use a watch, a ring or a health app (Apple Watch, Oura, Garmin, Whoop, Withings, Fitbit, Apple Health, Google Health), and which.
+6. **Goals:** what they want from a longer life, longevity goals and worries.
 
 At most 10 questions; no advice. Close as in Free talk step 3 once the instance exists. Use what was said to preselect
 specialists (sleep trouble: Sleep Coach; food or weight: Nutritionist; exercise, smoking or alcohol: Longevity Coach;

@@ -58,8 +58,8 @@ _HIDDEN_PLAN_STATES = {PlanState.STOPPED, PlanState.SUPERSEDED}
 
 # ---------------------------------------------------------------- render
 
-def _template() -> str:
-    return resources.files("jumyo").joinpath("report.html").read_text(encoding="utf-8")
+def _template(name: str = "report.html") -> str:
+    return resources.files("jumyo").joinpath(name).read_text(encoding="utf-8")
 
 
 def script_hash(script: str) -> str:
@@ -72,15 +72,20 @@ def embed_json(obj: Any) -> str:
     return re.sub("[<>&\u2028\u2029]", lambda m: _ESCAPES[m.group()], canonical_json(obj))
 
 
-def render(payload: DashboardPayload) -> str:
-    """Pure: payload -> complete HTML document string."""
-    template = _template()
+def render_template(name: str, data: Any) -> str:
+    """Pure: a template of this package and its JSON payload -> complete HTML document string."""
+    template = _template(name)
     script = _SCRIPT_RE.search(template)
     head, sep, tail = template.partition(PAYLOAD_PLACEHOLDER)
     if script is None or not sep or PAYLOAD_PLACEHOLDER in tail or head.count(HASH_PLACEHOLDER) != 1:
-        raise RuntimeError("report.html must hold one inline script, one payload and one hash placeholder")
+        raise RuntimeError(f"{name} must hold one inline script, one payload and one hash placeholder")
     head = head.replace(HASH_PLACEHOLDER, script_hash(script.group(1)))
-    return head + embed_json(payload.dump()) + tail
+    return head + embed_json(data) + tail
+
+
+def render(payload: DashboardPayload) -> str:
+    """Pure: payload -> complete HTML document string."""
+    return render_template("report.html", payload.dump())
 
 
 # ---------------------------------------------------------------- payload

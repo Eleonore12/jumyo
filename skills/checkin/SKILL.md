@@ -15,4 +15,5 @@ Start by choosing the profile, as in the first step of `${CLAUDE_PLUGIN_ROOT}/sk
 4. Device Technician on the team and a source connected: offer the import of any closed month not yet recorded (`wearables/import`).
 5. Research Curator on the team: offer the digest (`explorer/digest`).
 6. Nothing due and no active plan: say so in one line.
-7. When the user sends results, follow the **New record** and **Review** flows.
+7. Refresh the dashboard (`jumyo dashboard --instance <instance> --lang <fr|en>`) and give its path as a link.
+8. When the user sends results, follow the **New record** and **Review** flows.

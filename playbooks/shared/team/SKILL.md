@@ -154,4 +154,5 @@ Chains of owners; `->` is one hop through jūmyō, `||` marks rows dispatched in
 - **Life arrow:** `orchestrator/arrow` -> Data Processor `processor/history` -> Nostradamus `nostradamus/risks` -> jūmyō writes the story -> Visualizer draws it.
 - **Map gap:** Data Processor `processor/add-map` -> the requesting agent again, with the new coordinate.
 - **New score or importer:** Data Processor `processor/add-score` (formula maps) or Engineer `engineer/extend` (code extensions) -> Health Consultant for the new coordinate.
+- **Dashboard:** after any flow that records, adopts a plan or scores, jūmyō refreshes it (`jumyo dashboard --instance <instance> --lang <the user's language>`) and gives its path as a link, with the first prompts as the next step when nothing else is pending.
 - **Check-in:** `/jumyo:checkin` runs `jumyo due --all` and hands off only when something is due.
